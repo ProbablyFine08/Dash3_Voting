@@ -13,7 +13,7 @@ import type{
 interface User {
   id: number;
   name: string;
-  email: string;
+  studentId: number;
 }
 
 interface AuthContextType {
