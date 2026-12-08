@@ -1,0 +1,119 @@
+:root {
+  /* =========================
+     BRAND PALETTE
+  ========================= */
+  --primary: #52B8C4;
+  --primary-hover: #66C7D2;
+  --primary-active: #3DAAB7;
+
+  --secondary: #0B6B76;
+  --secondary-hover: #13818E;
+
+  --deep-accent: #004058;
+
+  --highlight-pink: #F1A8C4;
+  --highlight-purple: #718BD2;
+
+  /* =========================
+     BACKGROUNDS
+  ========================= */
+  --bg-main: #14242d;
+  --bg-surface: #1b2d38;
+  --bg-card: #203440;
+  --bg-elevated: #263d4a;
+  --bg-input: #1c303a;
+
+  /* =========================
+     TEXT
+  ========================= */
+  --text-primary: #f6fbfc;
+  --text-secondary: #b4c3ca;
+  --text-muted: #8a9aa1;
+  --text-disabled: #67757b;
+
+  --font-heading: "Geist", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* =========================
+     BORDERS
+  ========================= */
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-soft: rgba(255, 255, 255, 0.06);
+  --border-primary: rgba(82, 184, 196, 0.25);
+
+  /* =========================
+     NEOMORPHIC SHADOWS
+  ========================= */
+
+  /* Standard Raised Surface */
+  --shadow-raised:
+    8px 8px 16px rgba(0, 0, 0, 0.4),
+    -8px -8px 16px rgba(42, 65, 78, 0.55);
+
+  /* Large Cards */
+  --shadow-raised-lg:
+    12px 12px 24px rgba(0, 0, 0, 0.45),
+    -12px -12px 24px rgba(44, 69, 83, 0.6);
+
+  /* Buttons */
+  --shadow-button:
+    6px 6px 12px rgba(0, 0, 0, 0.35),
+    -6px -6px 12px rgba(40, 64, 76, 0.5);
+
+  /* Pressed State */
+  --shadow-inset:
+    inset 6px 6px 12px rgba(0, 0, 0, 0.35),
+    inset -6px -6px 12px rgba(40, 64, 76, 0.45);
+
+  /* Active Candidate Card */
+  --shadow-selected:
+    0 0 0 2px rgba(82, 184, 196, 0.3),
+    8px 8px 16px rgba(0, 0, 0, 0.4),
+    -8px -8px 16px rgba(42, 65, 78, 0.55);
+
+  /* Floating Modal */
+  --shadow-modal:
+    16px 16px 40px rgba(0, 0, 0, 0.55),
+    -16px -16px 40px rgba(42, 65, 78, 0.6);
+
+  /* =========================
+     STATUS
+  ========================= */
+  --success: #4ecb8b;
+  --warning: #ffc857;
+  --danger: #ff7373;
+  --info: #52B8C4;
+
+  /* =========================
+     RADIUS
+  ========================= */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* =========================
+     TRANSITIONS
+  ========================= */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
