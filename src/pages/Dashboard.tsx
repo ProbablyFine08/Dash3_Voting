@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.tsx";
+import LiveStandings from "../components/LiveStandings.tsx";
 
 type Election = {
   id: string;
@@ -54,6 +55,7 @@ export default function Dashboard() {
           ))}
         </Link>
       </div>
+      <LiveStandings />
     </div>
   );
 }
