@@ -1,0 +1,90 @@
+.ls { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+
+.ls-title { font-size: clamp(1.4rem, 4vw, 1.5rem); font-weight: 700; }
+.ls-turnout { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+
+.ls-bar {
+  width: 100%;
+  height: 0.75rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-input);
+  box-shadow: var(--shadow-inset);
+}
+.ls-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+  transition: width 0.6s ease;
+}
+
+.ls-grid {
+  display: grid;
+  gap: clamp(1rem, 3vw, 1.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.ls-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-raised);
+}
+
+.ls-card-title { font-size: 1.1rem; font-weight: 600; color: var(--primary); }
+.ls-seats { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); }
+.ls-empty { color: var(--text-muted); }
+
+.ls-tie {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--warning);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-inset);
+}
+
+.ls-table-wrap { overflow-x: auto; }
+
+.ls-table {
+  width: 100%;
+  font-size: 0.9rem;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+}
+.ls-table th {
+  padding: 0 0.75rem 0.25rem;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.ls-table td {
+  padding: 0.5rem 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+.ls-table td:first-child { border-radius: 12px 0 0 12px; min-width: 9rem; }
+.ls-table td:last-child { border-radius: 0 12px 12px 0; }
+
+.ls-name { color: var(--text-primary); }
+.ls-town { font-size: 0.75rem; color: var(--text-muted); }
+.ls-score { font-weight: 700; color: var(--text-primary); }
+
+.ls-row--leading td { background: rgba(82, 184, 196, 0.1); color: var(--primary); font-weight: 600; }
+.ls-row--leading .ls-name,
+.ls-row--leading .ls-score { color: var(--primary); }
+
+@media (max-width: 480px) {
+  .ls-table { font-size: 0.8rem; }
+  .ls-table td, .ls-table th { padding-left: 0.5rem; padding-right: 0.5rem; }
+}

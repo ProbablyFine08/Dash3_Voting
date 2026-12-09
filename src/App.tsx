@@ -3,6 +3,7 @@ import ProtectedRoute from "./components/ProtectedRoute.tsx";
 import Login from "./pages/Login.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
 import Vote from "./pages/Vote.tsx";
+// import './App.css'
 
 export default function App() {
   return (

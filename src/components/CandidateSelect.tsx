@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useState, type KeyboardEvent } from 'react';
+import './CandidateSelect.css';
 
 type Option = { id: string; name: string };
 type Props = {
@@ -27,10 +28,8 @@ export default function CandidateSelect({ label, options, value, onChange }: Pro
     return q ? options.filter(o => norm(o.name).includes(q)) : options;
   }, [options, query]);
 
-  // start at the top of the list whenever the search or open state changes
   useEffect(() => { setActive(0); }, [query, open]);
 
-  // keep the highlighted option visible while arrowing through a long list
   useEffect(() => {
     if (open) document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: 'nearest' });
   }, [active, open, listId]);
@@ -60,10 +59,11 @@ export default function CandidateSelect({ label, options, value, onChange }: Pro
   };
 
   return (
-    <div className="combo">
-      <label htmlFor={inputId}>{label}</label>
+    <div className="cs">
+      <label htmlFor={inputId} className="cs-label">{label}</label>
       <input
         id={inputId}
+        className="cs-input"
         role="combobox"
         aria-expanded={open}
         aria-controls={listId}
@@ -79,15 +79,16 @@ export default function CandidateSelect({ label, options, value, onChange }: Pro
       />
 
       {open && (
-        <ul id={listId} role="listbox">
-          {filtered.length === 0 && <li className="empty">No matching name</li>}
+        <ul id={listId} role="listbox" className="cs-list">
+          {filtered.length === 0 && <li className="cs-empty">No matching name</li>}
           {filtered.map((o, i) => (
             <li
               key={o.id}
               id={`${listId}-${i}`}
+              className="cs-option"
               role="option"
               aria-selected={i === active}
-              onMouseDown={e => e.preventDefault()}   // keep focus in the input
+              onMouseDown={e => e.preventDefault()}
               onMouseEnter={() => setActive(i)}
               onClick={() => choose(o)}
             >
