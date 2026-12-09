@@ -37,11 +37,17 @@ router.post('/register', async (req, res) => {
 
 router.post('/login', async (req, res) => {
   const { studentNumber, password } = req.body ?? {};
+
+  // Edit 2: reject malformed input before touching the database
+  if (!/^\d{9}$/.test(studentNumber) || typeof password !== 'string') {
+    return res.status(401).json({ error: 'Invalid credentials' });
+  }
+
   const { data: user } = await supabase
     .from('users').select('id, username, password_hash')
     .eq('student_number', studentNumber).maybeSingle();
 
-  if (!user || !(await argon2.verify(user.password_hash, password ?? ''))) {
+  if (!user || !(await argon2.verify(user.password_hash, password))) {
     return res.status(401).json({ error: 'Invalid credentials' });
   }
 
