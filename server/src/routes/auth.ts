@@ -19,7 +19,6 @@ router.post('/login', async (req, res) => {
     return res.status(401).json({ error: 'Invalid credentials' });
   }
 
-  // 1. Is this student on the roster, in the right section, with the right code?
   const { data: row } = await supabase
     .from('roster').select('section, claim_code')
     .eq('student_number', studentNumber).maybeSingle();
@@ -32,25 +31,28 @@ router.post('/login', async (req, res) => {
     return res.status(401).json({ error: 'Invalid credentials' });
   }
 
-  // 2. Find the user row, or create it on first login
   let { data: user } = await supabase
     .from('users').select('id, username').eq('student_number', studentNumber).maybeSingle();
 
   if (!user) {
-    await supabase.from('users')
+    const { error: insertError } = await supabase.from('users')
       .insert({ student_number: studentNumber, username: studentNumber });
+    if (insertError) console.error('user insert failed:', insertError);
     ({ data: user } = await supabase
       .from('users').select('id, username').eq('student_number', studentNumber).maybeSingle());
   }
   if (!user) return res.status(500).json({ error: 'Server error' });
 
-  // 3. Start the session (same as before)
   const token = newToken();
-  await supabase.from('sessions').insert({
+  const { error: sessionError } = await supabase.from('sessions').insert({
     token_hash: sha256(token),
     user_id: user.id,
     expires_at: new Date(Date.now() + SESSION_MS).toISOString(),
   });
+  if (sessionError) {
+    console.error('session insert failed:', sessionError);
+    return res.status(500).json({ error: 'Server error' });
+  }
 
   res.cookie('session', token, {
     httpOnly: true,
@@ -59,6 +61,16 @@ router.post('/login', async (req, res) => {
     maxAge: SESSION_MS,
   });
   res.json({ user: { username: user.username } });
+});
+
+router.get('/me', requireAuth, (req, res) => {
+  res.json({ user: { username: (req as any).username } });
+});
+
+router.post('/logout', requireAuth, async (req, res) => {
+  await supabase.from('sessions').delete().eq('token_hash', sha256(req.cookies.session));
+  res.clearCookie('session');
+  res.sendStatus(204);
 });
 
 export default router;

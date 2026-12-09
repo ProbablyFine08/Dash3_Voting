@@ -5,7 +5,9 @@
   --primary: #52B8C4;
   --primary-hover: #66C7D2;
   --primary-active: #3DAAB7;
-
+h1{
+  background-color: var(--primary);
+}
   --secondary: #0B6B76;
   --secondary-hover: #13818E;
 
