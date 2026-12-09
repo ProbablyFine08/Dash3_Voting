@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.tsx';
 
 export default function Login() {
@@ -29,7 +29,6 @@ export default function Login() {
              onChange={e => setPassword(e.target.value)} required />
       <button type="submit">Log in</button>
       {error && <p role="alert">{error}</p>}
-      <p>No account yet? <Link to="/register">Register</Link></p>
     </form>
   );
 }
