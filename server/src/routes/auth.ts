@@ -19,7 +19,7 @@ router.post('/register', async (req, res) => {
     .from('roster').select('section, claim_code')
     .eq('student_number', studentNumber).maybeSingle();
 
-  if (!row || row.section !== process.env.SECTION || row.claim_code !== claimCode) {
+  if (!row || row.section !== process.env.SECTION || row.claim_code !== String(claimCode ?? '').trim().toUpperCase()) {
     return res.status(403).json({ error: 'Not eligible' });   // same message for every failure
   }
 

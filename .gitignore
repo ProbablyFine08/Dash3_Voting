@@ -9,7 +9,11 @@ lerna-debug.log*
 
 .env
 .env.local
-server\.env
+
+server/.env
+server/roster.csv
+server/students.csv
+server/claim-codes.csv
 
 node_modules
 dist
