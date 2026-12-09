@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
 :root {
   /* =========================
      BRAND PALETTE
@@ -5,9 +8,7 @@
   --primary: #52B8C4;
   --primary-hover: #66C7D2;
   --primary-active: #3DAAB7;
-h1{
-  background-color: var(--primary);
-}
+
   --secondary: #0B6B76;
   --secondary-hover: #13818E;
 
@@ -35,6 +36,7 @@ h1{
 
   --font-heading: "Geist", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
 
   /* =========================
      BORDERS
@@ -46,34 +48,27 @@ h1{
   /* =========================
      NEOMORPHIC SHADOWS
   ========================= */
-
-  /* Standard Raised Surface */
   --shadow-raised:
     8px 8px 16px rgba(0, 0, 0, 0.4),
     -8px -8px 16px rgba(42, 65, 78, 0.55);
 
-  /* Large Cards */
   --shadow-raised-lg:
     12px 12px 24px rgba(0, 0, 0, 0.45),
     -12px -12px 24px rgba(44, 69, 83, 0.6);
 
-  /* Buttons */
   --shadow-button:
     6px 6px 12px rgba(0, 0, 0, 0.35),
     -6px -6px 12px rgba(40, 64, 76, 0.5);
 
-  /* Pressed State */
   --shadow-inset:
     inset 6px 6px 12px rgba(0, 0, 0, 0.35),
     inset -6px -6px 12px rgba(40, 64, 76, 0.45);
 
-  /* Active Candidate Card */
   --shadow-selected:
     0 0 0 2px rgba(82, 184, 196, 0.3),
     8px 8px 16px rgba(0, 0, 0, 0.4),
     -8px -8px 16px rgba(42, 65, 78, 0.55);
 
-  /* Floating Modal */
   --shadow-modal:
     16px 16px 40px rgba(0, 0, 0, 0.55),
     -16px -16px 40px rgba(42, 65, 78, 0.6);
@@ -99,23 +94,130 @@ h1{
   ========================= */
   --transition-fast: 0.2s ease;
   --transition-normal: 0.3s ease;
+}
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* =========================
+   BASE
+========================= */
+*, *::before, *::after { box-sizing: border-box; }
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
+html {
+  font-size: 18px;
+  color-scheme: dark;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
+@media (max-width: 1024px) {
+  html { font-size: 16px; }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0; }
+
+a { color: var(--primary); text-decoration: none; transition: color .15s ease; }
+a:hover { color: var(--primary-hover); }
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+/* =========================
+   BUTTONS: raised, press in on click
+========================= */
+button {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 0.65rem 1.25rem;
+  box-shadow: var(--shadow-button);
+  cursor: pointer;
+  transition: box-shadow .15s ease, background-color .15s ease, color .15s ease, transform .15s ease;
+}
+button:hover:not(:disabled) { background: var(--bg-elevated); }
+button:active:not(:disabled) { box-shadow: var(--shadow-inset); transform: translateY(1px); }
+button:disabled {
+  color: var(--text-disabled);
+  background: var(--bg-surface);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-primary { background: var(--primary); color: var(--bg-main); border-color: transparent; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-primary:active:not(:disabled) { background: var(--primary-active); }
+
+/* =========================
+   INPUTS: sunken
+========================= */
+input {
+  width: 100%;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow-inset);
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+input::placeholder { color: var(--text-muted); }
+input:focus {
+  outline: none;
+  border-color: var(--border-primary);
+  box-shadow: var(--shadow-inset), 0 0 0 2px rgba(82, 184, 196, 0.35);
+}
+
+/* =========================
+   LAYOUT + RESPONSIVE
+========================= */
+:root {
+  /* one place to control the padding of every page: 16px on phones, up to 40px on desktop */
+  --page-pad: clamp(1rem, 4vw, 2.5rem);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+img, svg, video { max-width: 100%; height: auto; }
+
+button, input { font-size: 1rem; }
+
+/* softer neumorphic shadows on small screens so they don't crowd the edges */
+@media (max-width: 640px) {
+  :root {
+    --shadow-raised:
+      5px 5px 10px rgba(0, 0, 0, 0.4),
+      -5px -5px 10px rgba(42, 65, 78, 0.5);
+    --shadow-raised-lg:
+      7px 7px 14px rgba(0, 0, 0, 0.45),
+      -7px -7px 14px rgba(44, 69, 83, 0.55);
+    --shadow-button:
+      4px 4px 8px rgba(0, 0, 0, 0.35),
+      -4px -4px 8px rgba(40, 64, 76, 0.45);
+    --shadow-inset:
+      inset 4px 4px 8px rgba(0, 0, 0, 0.35),
+      inset -4px -4px 8px rgba(40, 64, 76, 0.4);
+  }
+  button { min-height: 2.75rem; }   /* comfortable touch target */
+}
