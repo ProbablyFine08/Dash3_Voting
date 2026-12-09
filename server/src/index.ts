@@ -19,5 +19,8 @@ app.use('/api/elections', electionRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/votes', voteRoutes);
 
-app.listen(Number(process.env.PORT) || 3000, () =>
-  console.log(`API on http://localhost:${process.env.PORT || 3000}`));
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on ${PORT}`);
+});
