@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
@@ -22,8 +21,10 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
+    "@types/cors": "^2.8.19",
     "argon2": "^0.45.2",
     "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.5"
   },
