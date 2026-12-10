@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext.tsx';
 import './Login.css';
 
 export default function Login() {
+  console.log(import.meta.env.VITE_API_URL);
   const { login, user, loading } = useAuth();
   const navigate = useNavigate();
   const [studentNumber, setStudentNumber] = useState('');
