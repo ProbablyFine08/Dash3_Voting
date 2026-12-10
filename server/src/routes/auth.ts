@@ -56,8 +56,8 @@ router.post('/login', async (req, res) => {
 
   res.cookie('session', token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    secure: true,
+    sameSite: 'none',
     maxAge: SESSION_MS,
   });
   res.json({ user: { username: user.username } });
