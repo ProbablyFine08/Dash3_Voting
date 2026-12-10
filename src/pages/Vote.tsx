@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.tsx';
 import CandidateSelect from '../components/CandidateSelect.tsx';
+import { API_URL } from '../lib/api.ts';
 import './Vote.css';
 
 type Candidate = { id: string; name: string };
@@ -20,7 +21,7 @@ export default function Vote() {
   const [confirming, setConfirming] = useState(false);
 
   const load = () =>
-    fetch('/api/elections', { credentials: 'include' })
+    fetch(`${API_URL}/api/elections`, { credentials: 'include' })
       .then(r => {
         if (!r.ok) throw new Error(`Could not load elections (error ${r.status})`);
         return r.json();
@@ -52,7 +53,7 @@ export default function Vote() {
     setSubmitting(true);
     setBanner(null);
     try {
-      const r = await fetch('/api/votes', {
+      const r = await fetch(`${API_URL}/api/votes`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
