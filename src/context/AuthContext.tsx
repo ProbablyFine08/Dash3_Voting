@@ -16,7 +16,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${API_URL}/api/auth/me`, { credentials: 'include' })
+    fetch(`${import.meta.env.VITE_API_URL}/api/auth/me`, { credentials: 'include' })
       .then(r => (r.ok ? r.json() : null))
       .then(d => setUser(d?.user ?? null))
       .catch(() => setUser(null))
