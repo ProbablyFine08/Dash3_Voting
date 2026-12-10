@@ -7,12 +7,24 @@ import voteRoutes from './routes/votes.js';
 import electionRoutes from './routes/elections.js';
 import resultsRoutes from './routes/results.js';
 
+import cors from 'cors';
+
 const app = express();
 
 app.set('trust proxy', 1);
 
 app.use(express.json());
 app.use(cookieParser());
+
+app.use(
+  cors({
+    origin: [
+      'https://dash3vote.vercel.app',
+      'https://dash3vote-c68e09w4r-probably-fine1.vercel.app',
+    ],
+    credentials: true,
+  })
+);
 
 app.use('/api/results', resultsRoutes);
 
