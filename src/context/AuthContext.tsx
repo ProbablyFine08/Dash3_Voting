@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { API_URL } from '../lib/api.ts';
 
 type User = { username: string };
 type AuthCtx = {
@@ -16,7 +15,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL}/api/auth/me`, { credentials: 'include' })
+    fetch('/api/auth/me', { credentials: 'include' })
       .then(r => (r.ok ? r.json() : null))
       .then(d => setUser(d?.user ?? null))
       .catch(() => setUser(null))
@@ -24,7 +23,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (studentNumber: string, password: string) => {
-    const r = await fetch(`${API_URL}/api/auth/login`, {
+    const r = await fetch(`/api/auth/login`, {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
@@ -35,7 +34,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const logout = async () => {
-    await fetch(`${API_URL}/api/auth/logout`, { method: 'POST', credentials: 'include' });
+    await fetch(`/api/auth/logout`, { method: 'POST', credentials: 'include' });
     setUser(null);
   };
 

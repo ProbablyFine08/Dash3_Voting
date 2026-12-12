@@ -60,6 +60,14 @@ router.post("/login", async (req, res) => {
     }
     if (!row) return reject(res, "student number not in roster");
 
+    console.log('login debug', {
+  found: !!row,
+  sectionDb: JSON.stringify(row?.section),
+  sectionEnv: JSON.stringify(process.env.SECTION),
+  sectionMatch: row?.section === process.env.SECTION,
+  codeMatch: row ? safeEqual(row.claim_code, password.trim().toUpperCase()) : null,
+});
+
     const expectedSection = (process.env.SECTION ?? "").trim();
     if ((row.section ?? "").trim() !== expectedSection) {
       return reject(res, "section mismatch", {

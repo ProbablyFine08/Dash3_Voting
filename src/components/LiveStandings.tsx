@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { API_URL } from '../lib/api.ts';
 import './LiveStandings.css';
 
 type Row = {
@@ -35,7 +34,7 @@ export default function LiveStandings() {
 
     const load = () => {
       if (document.hidden) return;                        // skip polling from a background tab
-      fetch(`${API_URL}/api/results`, { credentials: 'include' })
+      fetch(`/api/results`, { credentials: 'include' })
         .then(r => (r.ok ? r.json() : { visible: false }))
         .then(d => { if (!stopped) setData(d); })
         .catch(() => {});                                 // keep showing the last good data

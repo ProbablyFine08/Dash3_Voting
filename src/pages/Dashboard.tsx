@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.tsx';
 import LiveStandings from '../components/LiveStandings.tsx';
-import { API_URL } from '../lib/api.ts';
 import './Dashboard.css';
 
 type Election = {
@@ -27,7 +26,7 @@ export default function Dashboard() {
   const [elections, setElections] = useState<Election[] | null>(null);
 
   useEffect(() => {
-    fetch(`${API_URL}/api/elections`, { credentials: 'include' })
+    fetch('/api/elections', { credentials: 'include' })
       .then(r => (r.ok ? r.json() : { elections: [] }))
       .then(d => setElections(d.elections ?? []))
       .catch(() => setElections([]));
